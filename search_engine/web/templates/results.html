@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} - Search Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .header {
+            background: #000000;
+            color: #ffffff;
+            padding: 15px 20px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #ffffff;
+            min-width: 100px;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #666666;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .search-box input:focus {
+            outline: 1px solid #000000;
+        }
+
+        .search-box button {
+            padding: 8px 15px;
+            font-size: 14px;
+            background: #000000;
+            color: #ffffff;
+            border: 1px solid #000000;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #333333;
+        }
+
+        .nav {
+            margin-left: auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .stats {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            font-size: 13px;
+            color: #666666;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .result {
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result:last-child {
+            border-bottom: none;
+        }
+
+        .result-url {
+            color: #006621;
+            font-size: 13px;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .result-title {
+            color: #0000cc;
+            font-size: 18px;
+            margin-bottom: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .result-title:visited {
+            color: #551a8b;
+        }
+
+        .result-title:hover {
+            text-decoration: underline;
+        }
+
+        .result-snippet {
+            color: #444444;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .result-scores {
+            display: flex;
+            gap: 15px;
+            font-size: 11px;
+            color: #999999;
+        }
+
+        .score-badge {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border: 1px solid #cccccc;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666666;
+        }
+
+        .no-results h2 {
+            margin-bottom: 10px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="/" class="logo">Search Engine</a>
+
+            <form action="/search" method="GET">
+                <div class="search-box">
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ query }}"
+                        required
+                    >
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+
+            <div class="nav">
+                <a href="/">Home</a>
+                <a href="/analytics">Analytics</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        About {{ num_results }} results ({{ "%.3f"|format(search_time) }} seconds)
+    </div>
+
+    <div class="container">
+        {% if results %}
+            {% for result in results %}
+            <div class="result">
+                <div class="result-url">{{ result.url }}</div>
+                <a href="{{ result.url }}" class="result-title" target="_blank">
+                    {{ result.title }}
+                </a>
+                <div class="result-snippet">{{ result.snippet }}</div>
+                <div class="result-scores">
+                    <span class="score-badge">Final: {{ "%.4f"|format(result.final_score) }}</span>
+                    <span class="score-badge">TF-IDF: {{ "%.4f"|format(result.tfidf_score) }}</span>
+                    <span class="score-badge">PageRank: {{ "%.6f"|format(result.pagerank_score) }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-results">
+                <h2>No results found for "{{ query }}"</h2>
+                <p>Try different or more general keywords.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
