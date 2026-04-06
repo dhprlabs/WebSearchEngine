@@ -284,16 +284,3 @@ Results:
 - Database storage (SQLite/PostgreSQL)
 - User click-through data for ranking improvement
 
-## License
-
-Educational project - free to use and modify.
-
-## Author
-
-Built with Python, NumPy, Pandas, and Flask.
-
-## Acknowledgments
-
-- PageRank algorithm: Inspired by Google's original paper
-- TF-IDF: Classic information retrieval metric
-- BeautifulSoup: Excellent HTML parsing library
