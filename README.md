@@ -11,7 +11,7 @@ A complete search engine implementation from scratch featuring:
 ## Project Structure
 
 ```
-PDS/
+root/
 ├── search_engine/              # Main package
 │   ├── config/                # Configuration settings
 │   ├── crawler/               # Web scraping and text processing
@@ -28,41 +28,6 @@ PDS/
 ├── tests/                     # Unit tests
 └── requirements.txt           # Python dependencies
 ```
-
-## Features
-
-### 1. Inverted Index
-- Pandas DataFrame structure: `[word, url, frequency, positions]`
-- Efficient O(1) word → document lookup
-- Stores word positions for phrase searching
-
-### 2. PageRank Algorithm
-- Power iteration method: `v_{n+1} = M @ v_n`
-- Google Matrix with damping factor (default 0.85)
-- Handles dangling nodes (pages with no outlinks)
-- Convergence detection with configurable threshold
-
-### 3. TF-IDF Scoring
-- **TF** (Term Frequency): `frequency / doc_length`
-- **IDF** (Inverse Document Frequency): `log(total_docs / docs_with_term)`
-- **TF-IDF**: `TF * IDF`
-
-### 4. Combined Ranking
-- Final score: `0.6 * TF-IDF + 0.4 * PageRank`
-- Normalizes both scores to [0, 1] range
-- Configurable weights in settings
-
-### 5. Web Scraping
-- BeautifulSoup4 with lxml parser
-- Boilerplate removal (nav, footer, header, ads)
-- BFS URL crawling with depth limit
-- Respects crawl delays
-
-### 6. Flask Web Interface
-- Google-like search interface
-- Search results with snippets
-- Analytics dashboard with charts
-- Real-time search statistics
 
 ## Installation
 
@@ -243,28 +208,6 @@ Sort by final_score descending
 - **Search**: Sub-second query response (<100ms)
 - **PageRank**: Converges in 20-30 iterations for small graphs
 - **Memory**: ~50MB for 50 pages with full index and PageRank
-
-## Examples
-
-### Search Query: "quantum computing"
-
-```
-Results:
-1. Quantum computing - Wikipedia
-   Score: 0.9542 (TF-IDF: 0.8734, PageRank: 0.0125)
-   ...quantum computers are devices that perform quantum computations...
-
-2. Quantum algorithm - Wikipedia
-   Score: 0.7821 (TF-IDF: 0.6543, PageRank: 0.0098)
-   ...quantum algorithms leverage quantum computing principles...
-```
-
-### Analytics Dashboard
-
-- **PageRank Distribution**: Histogram showing power-law distribution
-- **Top Pages**: Bar chart of highest-ranked pages
-- **Word Frequency**: Most common words in corpus
-- **Graph Stats**: Nodes, edges, avg degree, dangling nodes
 
 ## Limitations
 
