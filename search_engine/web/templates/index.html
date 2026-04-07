@@ -24,8 +24,12 @@
             border-bottom: 1px solid #333333;
         }
 
-        .nav {
-            float: right;
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .nav a {
@@ -40,8 +44,10 @@
         }
 
         .logo {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
+            text-decoration: none;
+            color: #ffffff;
         }
 
         .container {
@@ -112,12 +118,13 @@
 </head>
 <body>
     <div class="header">
-        <div class="logo">Search Engine</div>
-        <div class="nav">
-            <a href="/">Home</a>
-            <a href="/analytics">Analytics</a>
+        <div class="header-content">
+            <a href="/" class="logo">Search Engine</a>
+            <div class="nav">
+                <a href="/">Home</a>
+                <a href="/analytics">Analytics</a>
+            </div>
         </div>
-        <div style="clear: both;"></div>
     </div>
 
     <div class="container">
